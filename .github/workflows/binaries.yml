@@ -108,7 +108,7 @@ jobs:
 
           mkdir -p ovumcy
 
-          cp -r /build/ovumcy ovumcy/
+          cp -r ../build/ovumcy ovumcy/
           
           tar -czf ovumcy-${VERSION}-${ARCH}.tar.gz ovumcy
 
