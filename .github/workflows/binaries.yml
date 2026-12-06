@@ -1,4 +1,4 @@
-name: Build Wanderer
+name: Build Ovumcy
 
 on:
   workflow_dispatch:
@@ -73,7 +73,6 @@ jobs:
           cache: true
 
       - name: Build backend
-        working-directory: cmd/ovumcy
         run: |
           CGO_ENABLED=0 GOOS=linux GOARCH=${ARCH} \
             go build -trimpath -ldflags="-s -w -X main.buildVersion=${BUILD_REVISION}" -o /out/ovumcy ./cmd/ovumcy
