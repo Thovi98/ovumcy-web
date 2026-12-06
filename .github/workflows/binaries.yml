@@ -75,7 +75,7 @@ jobs:
       - name: Build backend
         run: |
           CGO_ENABLED=0 GOOS=linux GOARCH=${ARCH} \
-            go build -trimpath -ldflags="-s -w -X main.buildVersion=${BUILD_REVISION}" -o /out/ovumcy ./cmd/ovumcy
+            go build -trimpath -ldflags="-s -w -X main.buildVersion=${BUILD_REVISION}" -o /build/ovumcy ./cmd/ovumcy
 
 
       ######################################################################
@@ -105,7 +105,7 @@ jobs:
 
           mkdir -p ovumcy
 
-          cp -r /out/ovumcy ovumcy/
+          cp -r /build/ovumcy ovumcy/
           
           tar -czf ovumcy-${VERSION}-${ARCH}.tar.gz ovumcy
 
